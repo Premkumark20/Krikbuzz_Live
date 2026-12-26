@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js & Vercel
+.next/
+out/
+.vercel/
+next-env.d.ts
+
+# Environment, Secrets & Local Prompt
+.env
+.env*.local
+*.pem
+MasterPrompt.txt
+
+# Local SQLite databases, Generated Prisma Clients & TS build cache
+prisma/*.db
+prisma/*.db-wal
+prisma/*.db-shm
+prisma/*.db-journal
+src/generated/
+*.tmp*
+*.tsbuildinfo
+
+# Testing & Logs
+coverage/
+test-results/
+playwright-report/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+./MasterPrompt.txt
+
+# OS
+.DS_Store
+Thumbs.db

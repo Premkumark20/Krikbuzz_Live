@@ -1,0 +1,52 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx scripts/dev-orchestrator.ts",
+    "build": "next build",
+    "build:vercel": "tsx scripts/vercel-build.ts",
+    "build:unified": "pnpm db:generate && pnpm exec next build",
+    "start": "tsx src/server/unified-server.ts",
+    "start:next": "next start -H 0.0.0.0 -p 3000",
+    "start:unified": "tsx src/server/unified-server.ts",
+    "worker": "tsx src/server/realtime-server.ts",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "postinstall": "pnpm db:generate",
+    "db:generate": "prisma generate && prisma generate --schema=prisma/schema.sqlite.prisma",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:push": "tsx scripts/db-prepare.ts",
+    "db:seed": "tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.0",
+    "bcryptjs": "^3.0.2",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.5.0",
+    "jose": "^6.0.10",
+    "lucide-react": "^0.500.0",
+    "next": "^15.3.0",
+    "prisma": "^6.8.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.2.0",
+    "tsx": "^4.19.4",
+    "ws": "^8.18.1",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/ws": "^8.18.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
